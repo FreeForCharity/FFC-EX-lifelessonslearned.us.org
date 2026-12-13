@@ -20,7 +20,7 @@
 
 Expires: 2027-12-31T00:00:00.000Z
 Preferred-Languages: en
-Canonical: https://lifelessonslearned.us.org/.well-known/security.txt
-Canonical: https://lifelessonslearned.us.org/security.txt
-Policy: https://lifelessonslearned.us.org/vulnerability-disclosure-policy
-Acknowledgments: https://lifelessonslearned.us.org/security-acknowledgements
+Canonical: https://freeforcharity.github.io/FFC-EX-lifelessonslearned.us.org/.well-known/security.txt
+Canonical: https://freeforcharity.github.io/FFC-EX-lifelessonslearned.us.org/security.txt
+Policy: https://freeforcharity.github.io/FFC-EX-lifelessonslearned.us.org/vulnerability-disclosure-policy
+Acknowledgments: https://freeforcharity.github.io/FFC-EX-lifelessonslearned.us.org/security-acknowledgements

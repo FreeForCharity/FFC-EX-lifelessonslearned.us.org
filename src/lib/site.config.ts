@@ -203,7 +203,7 @@ export const siteConfig: SiteConfig = {
   description:
     'Life Lessons Learned, Inc. is a nonprofit organization. Its new website is coming soon.',
   shortDescription: 'Life Lessons Learned, Inc.',
-  url: 'https://lifelessonslearned.us.org',
+  url: 'https://freeforcharity.github.io',
   twitterHandle: '',
   contactEmail: '',
   keywords: ['Life Lessons Learned, Inc.'],
