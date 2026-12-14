@@ -206,15 +206,23 @@ export const siteConfig: SiteConfig = {
   shortDescription: 'Life Lessons Learned, Inc.',
   url: 'https://freeforcharity.github.io',
   twitterHandle: '',
-  contactEmail: '',
+  contactEmail: 'accounts@lifelessonslearned.us.org',
   keywords: ['Life Lessons Learned, Inc.'],
   themeColor: '#0b3a6e',
   vulnerabilityDisclosurePath: '/vulnerability-disclosure-policy',
   social: [],
-  ein: '',
-  phone: { display: '', tel: '' },
-  addresses: [],
-  taxStatusLabel: '',
+  ein: '42-1753956',
+  phone: { display: '(844) 903-5433', tel: '+18449035433' },
+  // City and State only (FFC footer rule: never the IRS street address).
+  addresses: [
+    {
+      label: 'Location',
+      lines: ['Ontario, CA'],
+      mapUrl: 'https://www.google.com/maps/search/?api=1&query=Ontario%2C+CA',
+    },
+  ],
+  // IRS Pub 78 lists EIN 42-1753956 as a public charity (PC), deductible.
+  taxStatusLabel: 'a US 501c3 Non Profit',
   guidestar: { sealUrl: '', profileUrl: '', directProfileUrl: '' },
   supportedBy: {
     name: 'Free For Charity',
@@ -224,17 +232,7 @@ export const siteConfig: SiteConfig = {
   // parentOrg is intentionally unset: this template is for standalone
   // charities by default. Set it only for a genuine "a project of"
   // fiscal-sponsorship relationship.
-  pending: [
-    'email',
-    'phone',
-    'address',
-    'ein',
-    'guidestar',
-    'social',
-    'team',
-    'donationUrl',
-    'volunteerUrl',
-  ],
+  pending: ['guidestar', 'social', 'team', 'donationUrl', 'volunteerUrl'],
 }
 
 function configuredBasePath(): string {
