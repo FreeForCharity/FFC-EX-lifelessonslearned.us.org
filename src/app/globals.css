@@ -201,3 +201,89 @@ body {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/*
+ * Life Lessons Learned brand shell for the added pages (policies, 404).
+ * The site itself is the captured coming-soon page in public/index.html:
+ * light-blue paper background, white Playfair Display headings, navy accents.
+ * These rules make the Next-rendered pages match it instead of the FFC
+ * template's black-and-Faustina look. Playfair Display is self-hosted from
+ * src/brand (SIL Open Font License, see LICENSE-playfair-display).
+ */
+@font-face {
+  font-family: 'LLL Playfair Display';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('../brand/playfair-display-latin.woff2') format('woff2');
+}
+
+:root {
+  --lll-navy: #0b3a6e;
+  --lll-blue: #2f6fb3;
+  --lll-sky: #cddff3;
+  --lll-paper: #f4f8fd;
+}
+
+body {
+  background: linear-gradient(160deg, var(--lll-sky) 0%, #b9cde6 100%) fixed;
+  color: #1f2d3d;
+}
+
+.lll-brand-bar {
+  background: var(--lll-navy);
+  color: #fff;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  box-shadow: 0 2px 10px rgba(11, 58, 110, 0.35);
+}
+.lll-brand-bar a {
+  color: #fff;
+  text-decoration: none;
+}
+.lll-brand-bar .lll-brand-name {
+  font-family: 'LLL Playfair Display', Georgia, serif;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.04em;
+}
+
+main#main-content > div {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(11, 58, 110, 0.15);
+  padding-left: clamp(18px, 4vw, 48px);
+  padding-right: clamp(18px, 4vw, 48px);
+}
+main#main-content {
+  padding-top: 110px !important;
+}
+main#main-content h1,
+main#main-content h2,
+main#main-content h3 {
+  font-family: 'LLL Playfair Display', Georgia, serif !important;
+  color: var(--lll-navy) !important;
+}
+main#main-content a {
+  color: var(--lll-blue);
+}
+
+body > footer {
+  background: var(--lll-navy) !important;
+}
+body > footer h2,
+body > footer h3,
+body > footer p.text-\[28px\] {
+  font-family: 'LLL Playfair Display', Georgia, serif !important;
+}
+
+/* Cookie banner and preferences dialog: site navy instead of template blue. */
+body .bg-blue-600 {
+  background-color: var(--lll-navy) !important;
+}
+body .hover\:bg-blue-700:hover {
+  background-color: #082c54 !important;
+}
