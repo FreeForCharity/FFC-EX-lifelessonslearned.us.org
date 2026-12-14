@@ -14,12 +14,18 @@
 // covers rather more: every captured page, not eight template ones.
 import fs from 'fs'
 import path from 'path'
-import sitemap, { routes, discoverExportedPages, PUBLIC_DIR } from '../../src/app/sitemap'
+import sitemap, {
+  routes,
+  discoverExportedPages,
+  isRedirectStub,
+  APP_ROUTES,
+  PUBLIC_DIR,
+} from '../../src/app/sitemap'
 import { siteConfig } from '../../src/lib/site.config'
 
 describe('sitemap.ts', () => {
   it('lists every exported page exactly once', () => {
-    const discovered = discoverExportedPages().sort()
+    const discovered = [...discoverExportedPages(), ...APP_ROUTES].sort()
     const sitemapPaths = routes.map((r) => r.path).sort()
 
     expect(sitemapPaths).toEqual(discovered)
@@ -49,6 +55,15 @@ describe('sitemap.ts', () => {
   // A capture that lost its front page is the failure mode this whole
   // migration has actually hit, and it is invisible in a count: 588 correct
   // pages and no index.html still reads as a near-complete site.
+  it('lists the policy pages and leaves out redirect stubs', () => {
+    const paths = routes.map((r) => r.path)
+    for (const r of APP_ROUTES) expect(paths).toContain(r)
+    for (const p of paths) {
+      const file = path.join(PUBLIC_DIR, p, 'index.html')
+      expect(isRedirectStub(file)).toBe(false)
+    }
+  })
+
   it('includes the front page', () => {
     expect(routes.map((r) => r.path)).toContain('/')
   })
@@ -70,10 +85,13 @@ describe('sitemap.ts', () => {
     const onDisk = fs
       .readdirSync(PUBLIC_DIR, { withFileTypes: true })
       .filter((e) => e.isDirectory() && !/^[._]/.test(e.name))
-      .filter((e) => fs.existsSync(path.join(PUBLIC_DIR, e.name, 'index.html'))).length
+      .filter((e) => fs.existsSync(path.join(PUBLIC_DIR, e.name, 'index.html')))
+      .filter((e) => !isRedirectStub(path.join(PUBLIC_DIR, e.name, 'index.html'))).length
 
     if (onDisk === 0) return // a repo with no capture yet has nothing to check
-    const topLevel = routes.filter((r) => r.path !== '/' && r.path.lastIndexOf('/') === 0).length
+    const topLevel = routes.filter(
+      (r) => r.path !== '/' && r.path.lastIndexOf('/') === 0 && !APP_ROUTES.includes(r.path)
+    ).length
     expect(topLevel).toBe(onDisk)
   })
 })

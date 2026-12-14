@@ -12,7 +12,7 @@
 // version asserted in a unit test — the sitemap cannot silently fall behind
 // what is published — becomes structural here, because there is no second copy
 // of the truth to drift from.
-import { readdirSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import type { Dirent } from 'node:fs'
 import { join } from 'node:path'
 import type { MetadataRoute } from 'next'
@@ -35,6 +35,31 @@ export const PUBLIC_DIR = join(process.cwd(), 'public')
 const NOT_A_PAGE_DIR = /^[._]/
 
 /**
+ * A page that only forwards to another (a meta refresh stub kept so an old
+ * WordPress URL still lands somewhere) is not content and must not be listed.
+ */
+export function isRedirectStub(file: string): boolean {
+  try {
+    return /<meta\s+http-equiv=["']refresh["']/i.test(readFileSync(file, 'utf8'))
+  } catch {
+    return false
+  }
+}
+
+/**
+ * Policy pages are Next app routes, not files under public/, so the walk below
+ * cannot see them. They are real, indexable pages on every FFC site.
+ */
+export const APP_ROUTES: readonly string[] = [
+  '/cookie-policy',
+  '/donation-policy',
+  '/privacy-policy',
+  '/security-acknowledgements',
+  '/terms-of-service',
+  '/vulnerability-disclosure-policy',
+]
+
+/**
  * Every directory under public/ that owns an index.html, expressed as the URL
  * path a static host serves it at ('/', '/about-us', '/a/b').
  */
@@ -54,7 +79,7 @@ export function discoverExportedPages(dir: string = PUBLIC_DIR, prefix = ''): st
 
   const out: string[] = []
   for (const entry of entries) {
-    if (entry.isFile() && entry.name === 'index.html') {
+    if (entry.isFile() && entry.name === 'index.html' && !isRedirectStub(join(dir, entry.name))) {
       out.push(prefix === '' ? '/' : prefix)
     }
     if (entry.isDirectory()) {
@@ -68,7 +93,7 @@ export function discoverExportedPages(dir: string = PUBLIC_DIR, prefix = ''): st
 // Priority schema: 1.0 for the front page, 0.5 for everything else. The capture
 // carries no signal that would distinguish a section landing page from a post,
 // so inventing a finer gradient here would be decoration, not information.
-export const routes: readonly SitemapEntry[] = discoverExportedPages()
+export const routes: readonly SitemapEntry[] = [...discoverExportedPages(), ...APP_ROUTES]
   .sort()
   .map((path) => ({
     path,
