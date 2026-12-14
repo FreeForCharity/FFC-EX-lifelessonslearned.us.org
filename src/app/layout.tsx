@@ -1,5 +1,6 @@
 import './globals.css'
 import Footer from './../components/footer'
+import BrandBar from './../components/brand-bar'
 import CookieConsent from './../components/cookie-consent'
 import GoogleTagManager from './../components/google-tag-manager'
 import { siteConfig } from '@/lib/site.config'
@@ -102,6 +103,7 @@ export default function RootLayout({
         <a href="#main-content" className="skip-to-content">
           Skip to main content
         </a>
+        <BrandBar />
         {/* <PopupProvider> */}
         {children}
         <Footer />

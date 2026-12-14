@@ -196,7 +196,8 @@ export type SiteConfig = {
 export const siteConfig: SiteConfig = {
   name: 'Life Lessons Learned, Inc.',
   tagline: 'Life Lessons Learned, Inc.',
-  mission: 'Life Lessons Learned, Inc.',
+  mission:
+    'Helping youth and young adults from underserved communities and foster care transition into higher education, adulthood and careers.',
   // Empty = the footer's Donate / Volunteer links email contactEmail instead.
   donationUrl: '',
   volunteerUrl: '',
@@ -207,7 +208,7 @@ export const siteConfig: SiteConfig = {
   twitterHandle: '',
   contactEmail: '',
   keywords: ['Life Lessons Learned, Inc.'],
-  themeColor: '#ffffff',
+  themeColor: '#0b3a6e',
   vulnerabilityDisclosurePath: '/vulnerability-disclosure-policy',
   social: [],
   ein: '',
