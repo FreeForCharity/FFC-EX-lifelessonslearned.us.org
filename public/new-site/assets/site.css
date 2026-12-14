@@ -71,7 +71,7 @@ a { color:var(--royal); }
 .site-footer { background:#0a1a4d; color:#d6e2f5; padding-top:48px; font-size:.95rem; }
 .site-footer h2 { color:#fff; font-size:1.2rem; }
 .site-footer a { color:#fff; }
-.footer-grid { display:grid; grid-template-columns:2fr 1fr; gap:40px; padding-bottom:32px; }
+.footer-grid { display:grid; grid-template-columns:2fr 1fr 1.3fr; gap:40px; padding-bottom:32px; }
 @media (max-width: 820px) { .footer-grid { grid-template-columns:1fr; } }
 .footer-logo { background:#fff; border-radius:10px; padding:8px; width:180px; margin-bottom:14px; }
 .site-footer nav[aria-label="Footer"] { display:flex; flex-direction:column; gap:6px; }
