@@ -137,7 +137,8 @@ function lift(url, up) {
  * correct under a Pages basePath.
  */
 export function liftRelativeUrls(html, depth) {
-  const up = '../'.repeat(depth);
+  // A string is an explicit prefix (the 404 page is served at any depth).
+  const up = typeof depth === 'string' ? depth : '../'.repeat(depth);
   if (!up) return html;
   return String(html)
     .replace(URL_ATTRS, (m, a, q, v) => `${a}${q}${lift(v, up)}${q}`)
@@ -184,16 +185,21 @@ export function wrapPolicyPage(shellHtml, policyHtml, route, depthOverride) {
   const shell = String(shellHtml);
   const body = policyBody(policyHtml);
   const region = contentRegion(shell);
-  const depth = depthOverride ?? (route ? String(route).split('/').filter(Boolean).length : 0);
+  const depth =
+    typeof depthOverride === 'string'
+      ? depthOverride
+      : (depthOverride ?? (route ? String(route).split('/').filter(Boolean).length : 0));
   if (!body || !region) return null;
   const block =
     `<div id="${WRAP_MARKER}" style="max-width:860px;margin:40px auto;padding:0 20px;` +
-    `line-height:1.7">${body}</div>`;
+    `line-height:1.7;overflow-wrap:anywhere">${body}</div>`;
   // Lift only the shell's own URLs; the policy body's links are root-relative.
   let out =
     liftRelativeUrls(shell.slice(0, region[0]), depth) +
     block +
     liftRelativeUrls(shell.slice(region[1]), depth);
+  // The shell's nav marks Home as the current page; on a policy page it is not.
+  out = out.replace(/\saria-current=["']page["']/gi, '');
   const title = titleOf(policyHtml);
   if (title) out = out.replace(/<title[^>]*>[\s\S]*?<\/title>/i, () => `<title>${title}</title>`);
   // The shell is the home page: its canonical and description describe `/`.
@@ -207,7 +213,12 @@ export function wrapPolicyPage(shellHtml, policyHtml, route, depthOverride) {
     out,
     /<script\b[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script\b[^>]*>/gi,
   );
-  if (route) {
+  // Prefer the policy page's own canonical: Next writes it absolute and with
+  // the Pages basePath, which a bare `/route/` would drop on a github.io preview.
+  const ownCanonical = /<link\b[^>]*rel=["']canonical["'][^>]*>/i.exec(String(policyHtml));
+  if (ownCanonical) {
+    out = out.replace(/<\/title>/i, () => `</title>${ownCanonical[0]}`);
+  } else if (route) {
     out = out.replace(
       /<\/title>/i,
       () => `</title><link rel="canonical" href="/${route}${depthOverride === 0 ? '' : '/'}">`,
@@ -244,6 +255,25 @@ export function wrapPolicyPages(outDir) {
       if (!wrapped) continue;
       writeFileSync(p, wrapped);
       if (!done.includes(route)) done.push(route);
+    }
+  }
+  // GitHub Pages serves 404.html at whatever path was requested, so its shell
+  // links cannot be relative: prefix them with the site's base path instead.
+  const notFound = join(outDir, '404.html');
+  if (existsSync(notFound)) {
+    const page = readFileSync(notFound, 'utf8');
+    if (!page.includes(`id="${WRAP_MARKER}"`) && isNextBuilt(page)) {
+      const base = (process.env.NEXT_PUBLIC_BASE_PATH || '').trim().replace(/\/+$/, '');
+      const prefix = `${base && !base.startsWith('/') ? '/' : ''}${base}/`;
+      const wrapped = wrapPolicyPage(shell, page, null, prefix);
+      if (wrapped) {
+        // A 404 has no canonical address and should not be indexed.
+        const page404 = wrapped
+          .replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi, '')
+          .replace(/<\/title>/i, '</title><meta name="robots" content="noindex">');
+        writeFileSync(notFound, page404);
+        done.push('404');
+      }
     }
   }
   return done;
