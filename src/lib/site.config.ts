@@ -205,7 +205,7 @@ export const siteConfig: SiteConfig = {
     'Life Lessons Learned prepares minority youth and young adults from underserved communities and foster care for higher education, adulthood and careers.',
   shortDescription:
     'Preparing youth and young adults from underserved communities and foster care for college, adulthood and careers.',
-  url: 'https://freeforcharity.github.io',
+  url: 'https://lifelessonslearned.us.org',
   twitterHandle: '',
   contactEmail: 'accounts@lifelessonslearned.us.org',
   keywords: [
