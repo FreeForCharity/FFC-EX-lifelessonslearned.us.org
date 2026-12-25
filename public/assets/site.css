@@ -34,6 +34,9 @@ a { color:var(--royal); }
   .menu-button span { width:26px; height:3px; background:var(--navy); border-radius:2px; }
   .site-nav { display:none; position:absolute; left:0; right:0; top:100%; background:#fff; flex-direction:column; padding:8px 20px 16px; border-bottom:3px solid var(--sky); }
   .menu-toggle:checked ~ .site-nav { display:flex; }
+  /* Invisible over the menu icon, so a keyboard or screen reader can open the menu too. */
+  .menu-toggle { display:block; position:absolute; right:20px; top:50%; width:46px; height:46px; margin:-23px 0 0; opacity:0; cursor:pointer; }
+  .menu-toggle:focus-visible + .menu-button { outline:3px solid var(--royal); outline-offset:2px; border-radius:6px; }
   .bar { position:relative; }
 }
 .hero { background-size:cover; background-position:center right; color:#fff; padding:clamp(70px, 12vw, 140px) 0; }
